@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Import Services | Clearing Master</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .service-detail-hero {
+            min-height: 520px;
+            background:
+                linear-gradient(rgba(4, 19, 38, 0.82), rgba(4, 19, 38, 0.72)),
+                linear-gradient(135deg, #071a30, #173b5d);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-detail-content {
+            max-width: 850px;
+            padding: 100px 0;
+        }
+
+        .service-detail-content .label {
+            display: inline-block;
+            color: #ff8a1f;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .service-detail-content h1 {
+            color: white;
+            font-size: clamp(45px, 6vw, 78px);
+            line-height: 1.05;
+            margin: 0 0 25px;
+            font-weight: 800;
+        }
+
+        .service-detail-content h1 span {
+            color: #ff8a1f;
+        }
+
+        .service-detail-content p {
+            color: rgba(255,255,255,0.82);
+            font-size: 19px;
+            line-height: 1.8;
+            max-width: 760px;
+        }
+
+        .detail-section {
+            padding: 100px 0;
+            background: #f5f7fa;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .detail-main h2 {
+            color: #061b36;
+            font-size: 42px;
+            line-height: 1.15;
+            margin: 0 0 25px;
+        }
+
+        .detail-main h2 span {
+            color: #ff8a1f;
+        }
+
+        .detail-main p {
+            color: #5c7188;
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+
+        .detail-main h3 {
+            color: #061b36;
+            font-size: 25px;
+            margin: 45px 0 20px;
+        }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .service-list li {
+            background: white;
+            border: 1px solid #e1e7ee;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            color: #425b73;
+            font-size: 16px;
+            position: relative;
+            padding-left: 52px;
+        }
+
+        .service-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 20px;
+            top: 17px;
+            color: #ff8a1f;
+            font-weight: 800;
+        }
+
+        .detail-card {
+            background: white;
+            border: 1px solid #e0e6ed;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(4, 19, 38, 0.08);
+            position: sticky;
+            top: 30px;
+        }
+
+        .detail-card .number {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #fff1e3;
+            color: #ff8a1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .detail-card h3 {
+            color: #061b36;
+            font-size: 27px;
+            margin: 0 0 15px;
+        }
+
+        .detail-card p {
+            color: #63788e;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .detail-button {
+            display: inline-block;
+            background: #ff8a1f;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: 0.25s ease;
+        }
+
+        .detail-button:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        .process-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .process-title {
+            max-width: 700px;
+            margin-bottom: 50px;
+        }
+
+        .process-title .label {
+            color: #ff8a1f;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .process-title h2 {
+            color: #061b36;
+            font-size: 42px;
+            margin: 15px 0;
+        }
+
+        .process-title p {
+            color: #63788e;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .process-card {
+            border: 1px solid #e1e7ee;
+            border-radius: 15px;
+            padding: 30px;
+            background: #f8fafc;
+        }
+
+        .process-card span {
+            color: #ff8a1f;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .process-card h3 {
+            color: #061b36;
+            margin: 18px 0 10px;
+            font-size: 21px;
+        }
+
+        .process-card p {
+            color: #63788e;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .cta-section {
+            padding: 90px 0;
+            background: #061b36;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 44px;
+            margin: 0 0 18px;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.75);
+            max-width: 650px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .detail-card {
+                position: static;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .service-detail-content {
+                padding: 80px 20px;
+            }
+
+            .detail-section,
+            .process-section {
+                padding: 70px 20px;
+            }
+
+            .detail-main h2,
+            .process-title h2 {
+                font-size: 32px;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section {
+                padding: 70px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-main">CLEARING</span>
+                <span class="logo-sub">MASTER</span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="quote.html">Request a Quote</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+
+            <a href="quote.html" class="nav-button">Get a Quote</a>
+
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="service-detail-hero">
+
+        <div class="container">
+
+            <div class="service-detail-content">
+
+                <span class="label">IMPORT SERVICES</span>
+
+                <h1>
+                    Professional
+                    <span>Import Services.</span>
+                </h1>
+
+                <p>
+                    Professional guidance and consultancy for businesses
+                    managing the import of legally permissible goods through
+                    applicable trade and customs procedures.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN DETAIL -->
+    <section class="detail-section">
+
+        <div class="container">
+
+            <div class="detail-grid">
+
+                <div class="detail-main">
+
+                    <h2>
+                        Import
+                        <span>Support & Guidance.</span>
+                    </h2>
+
+                    <p>
+                        Importing goods involves coordination between
+                        documentation, customs requirements and applicable
+                        trade procedures. Clearing Master provides professional
+                        consultancy to help businesses understand these
+                        requirements.
+                    </p>
+
+                    <p>
+                        We assist clients in understanding the information
+                        and documentation generally required for import
+                        procedures and provide guidance according to the
+                        nature and route of the shipment.
+                    </p>
+
+                    <p>
+                        All import activities remain subject to applicable
+                        laws, regulations, approvals, permissions and
+                        licences required by the relevant authorities.
+                    </p>
+
+
+                    <h3>What We Assist With</h3>
+
+                    <ul class="service-list">
+
+                        <li>Import procedure consultancy</li>
+
+                        <li>Guidance regarding import documentation</li>
+
+                        <li>Customs-related import support</li>
+
+                        <li>Air import shipment guidance</li>
+
+                        <li>Sea import shipment guidance</li>
+
+                        <li>Land import shipment guidance</li>
+
+                        <li>General trade procedure consultancy</li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- SIDE CARD -->
+                <div class="detail-card">
+
+                    <div class="number">02</div>
+
+                    <h3>Planning an Import Shipment?</h3>
+
+                    <p>
+                        Share your import requirements with Clearing Master
+                        and request professional guidance and a quotation
+                        for your shipment.
+                    </p>
+
+                    <a href="quote.html" class="detail-button">
+                        Request a Quote →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROCESS -->
+    <section class="process-section">
+
+        <div class="container">
+
+            <div class="process-title">
+
+                <span class="label">OUR APPROACH</span>
+
+                <h2>Organized Import Support.</h2>
+
+                <p>
+                    We help clients understand the key steps involved in
+                    import procedures and coordinate the information needed
+                    for applicable customs and trade requirements.
+                </p>
+
+            </div>
+
+
+            <div class="process-grid">
+
+                <div class="process-card">
+
+                    <span>01</span>
+
+                    <h3>Understand</h3>
+
+                    <p>
+                        Understand the nature, route and requirements
+                        of the import shipment.
+                    </p>
+
+                </div>
+
+
+                <div class="process-card">
+
+                    <span>02</span>
+
+                    <h3>Review</h3>
+
+                    <p>
+                        Review the available information and relevant
+                        import documentation.
+                    </p>
+
+                </div>
+
+
+                <div class="process-card">
+
+                    <span>03</span>
+
+                    <h3>Guide</h3>
+
+                    <p>
+                        Provide guidance regarding applicable customs
+                        and trade procedures.
+                    </p>
+
+                </div>
+
+
+                <div class="process-card">
+
+                    <span>04</span>
+
+                    <h3>Proceed</h3>
+
+                    <p>
+                        Move forward according to applicable legal and
+                        regulatory requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section class="cta-section">
+
+        <div class="container">
+
+            <h2>Need Import Support?</h2>
+
+            <p>
+                Contact Clearing Master for professional import procedure
+                consultancy and customs-related guidance.
+            </p>
+
+            <a href="contact.html" class="detail-button">
+                Contact Us →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 Clearing Master (SMC-Private) Limited.
+                    All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

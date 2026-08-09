@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Land Cargo Clearance | Clearing Master</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .land-hero {
+            min-height: 570px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(4,18,34,.94) 0%, rgba(4,18,34,.72) 50%, rgba(4,18,34,.35) 100%),
+                linear-gradient(135deg, #071a2d, #345b35);
+        }
+
+        .land-hero::after {
+            content: "🚛";
+            position: absolute;
+            right: 7%;
+            top: 22%;
+            font-size: 170px;
+            opacity: .10;
+            transform: scaleX(-1);
+        }
+
+        .land-hero-content {
+            max-width: 830px;
+            padding: 100px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .land-label {
+            display: inline-block;
+            color: #ff8a1f;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .land-hero h1 {
+            color: white;
+            font-size: clamp(45px, 6vw, 78px);
+            line-height: 1.04;
+            margin: 0 0 25px;
+            font-weight: 800;
+        }
+
+        .land-hero h1 span {
+            color: #ff8a1f;
+        }
+
+        .land-hero p {
+            color: rgba(255,255,255,.84);
+            font-size: 19px;
+            line-height: 1.8;
+            max-width: 720px;
+        }
+
+        /* VISUALS */
+
+        .land-images {
+            padding: 90px 0 20px;
+            background: #f5f7fa;
+        }
+
+        .land-images-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 22px;
+        }
+
+        .land-image {
+            min-height: 390px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 35px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 18px 45px rgba(4,19,38,.12);
+        }
+
+        .land-image:first-child {
+            background:
+                linear-gradient(0deg, rgba(3,18,35,.82), rgba(3,18,35,.08)),
+                url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d8?auto=format&fit=crop&w=1400&q=85");
+        }
+
+        .land-image:nth-child(2) {
+            min-height: 390px;
+            background:
+                linear-gradient(0deg, rgba(3,18,35,.82), rgba(3,18,35,.08)),
+                url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=85");
+        }
+
+        .land-image-content {
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .land-image-content span {
+            color: #ff8a1f;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .land-image-content h3 {
+            margin: 8px 0 0;
+            font-size: 27px;
+        }
+
+        /* DETAILS */
+
+        .land-detail {
+            padding: 90px 0;
+            background: #f5f7fa;
+        }
+
+        .land-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .land-main h2 {
+            color: #061b36;
+            font-size: 42px;
+            line-height: 1.15;
+            margin: 0 0 25px;
+        }
+
+        .land-main h2 span {
+            color: #ff8a1f;
+        }
+
+        .land-main p {
+            color: #5c7188;
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+
+        .land-main h3 {
+            color: #061b36;
+            font-size: 25px;
+            margin: 45px 0 20px;
+        }
+
+        .land-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .land-list li {
+            background: white;
+            border: 1px solid #e1e7ee;
+            border-radius: 12px;
+            padding: 18px 22px 18px 52px;
+            margin-bottom: 12px;
+            color: #425b73;
+            position: relative;
+        }
+
+        .land-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 20px;
+            color: #ff8a1f;
+            font-weight: 800;
+        }
+
+        .land-card {
+            background: white;
+            border: 1px solid #e0e6ed;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(4,19,38,.08);
+            position: sticky;
+            top: 30px;
+        }
+
+        .land-number {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #fff1e3;
+            color: #ff8a1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .land-card h3 {
+            color: #061b36;
+            font-size: 27px;
+            margin: 0 0 15px;
+        }
+
+        .land-card p {
+            color: #63788e;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .land-button {
+            display: inline-block;
+            background: #ff8a1f;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .land-button:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        /* PROCESS */
+
+        .land-process {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .land-process-title {
+            max-width: 720px;
+            margin-bottom: 50px;
+        }
+
+        .land-process-title span {
+            color: #ff8a1f;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .land-process-title h2 {
+            color: #061b36;
+            font-size: 42px;
+            margin: 15px 0;
+        }
+
+        .land-process-title p {
+            color: #63788e;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .land-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .land-process-card {
+            border: 1px solid #e1e7ee;
+            border-radius: 15px;
+            padding: 30px;
+            background: #f8fafc;
+        }
+
+        .land-process-card .step {
+            color: #ff8a1f;
+            font-weight: 800;
+        }
+
+        .land-process-card h3 {
+            color: #061b36;
+            margin: 18px 0 10px;
+        }
+
+        .land-process-card p {
+            color: #63788e;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* CTA */
+
+        .land-cta {
+            padding: 90px 20px;
+            background: #061b36;
+            text-align: center;
+        }
+
+        .land-cta h2 {
+            color: white;
+            font-size: 44px;
+            margin: 0 0 18px;
+        }
+
+        .land-cta p {
+            color: rgba(255,255,255,.75);
+            max-width: 650px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        @media(max-width:900px) {
+
+            .land-grid,
+            .land-images-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .land-card {
+                position: static;
+            }
+
+            .land-process-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+
+            .land-hero-content {
+                padding: 80px 20px;
+            }
+
+            .land-detail,
+            .land-process {
+                padding: 70px 20px;
+            }
+
+            .land-images {
+                padding: 70px 20px 10px;
+            }
+
+            .land-main h2,
+            .land-process-title h2 {
+                font-size: 32px;
+            }
+
+            .land-process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .land-image,
+            .land-image:nth-child(2) {
+                min-height: 300px;
+            }
+
+            .land-cta h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+            <span class="logo-main">CLEARING</span>
+            <span class="logo-sub">MASTER</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="quote.html">Request a Quote</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <a href="quote.html" class="nav-button">Get a Quote</a>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="land-hero">
+
+    <div class="container">
+
+        <div class="land-hero-content">
+
+            <span class="land-label">LAND CARGO CLEARANCE</span>
+
+            <h1>
+                Reliable & Efficient
+                <span>Land Cargo Clearance.</span>
+            </h1>
+
+            <p>
+                Professional consultancy and guidance for land cargo
+                clearance procedures, documentation and applicable
+                customs requirements.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VISUALS -->
+
+<section class="land-images">
+
+    <div class="container">
+
+        <div class="land-images-grid">
+
+            <div class="land-image">
+
+                <div class="land-image-content">
+
+                    <span>ROAD FREIGHT</span>
+
+                    <h3>Moving Cargo Across Borders</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="land-image">
+
+                <div class="land-image-content">
+
+                    <span>TRUCKING & LOGISTICS</span>
+
+                    <h3>Professional Land Shipment Support</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DETAILS -->
+
+<section class="land-detail">
+
+    <div class="container">
+
+        <div class="land-grid">
+
+            <div class="land-main">
+
+                <h2>
+                    Land Cargo
+                    <span>Clearance.</span>
+                </h2>
+
+                <p>
+                    Land cargo shipments can involve coordination between
+                    transportation, documentation and customs procedures.
+                    Clearing Master provides professional consultancy for
+                    businesses managing legally permissible goods through
+                    road freight.
+                </p>
+
+                <p>
+                    We help clients understand the information and
+                    documentation generally required for land cargo
+                    clearance and provide guidance according to the
+                    nature and route of the shipment.
+                </p>
+
+                <p>
+                    All clearance activities remain subject to applicable
+                    laws, regulations, approvals, permissions and licences
+                    required by the relevant authorities.
+                </p>
+
+
+                <h3>What We Assist With</h3>
+
+                <ul class="land-list">
+
+                    <li>Land cargo customs procedure guidance</li>
+
+                    <li>Review of relevant shipment documentation</li>
+
+                    <li>Road freight clearance consultancy</li>
+
+                    <li>Cross-border shipment guidance</li>
+
+                    <li>Truck cargo documentation guidance</li>
+
+                    <li>Guidance regarding customs requirements</li>
+
+                    <li>General land freight trade procedure consultancy</li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="land-card">
+
+                <div class="land-number">05</div>
+
+                <h3>Moving Cargo by Road?</h3>
+
+                <p>
+                    Share your land shipment requirements with Clearing Master
+                    and request professional clearance consultancy and a
+                    quotation.
+                </p>
+
+                <a href="quote.html" class="land-button">
+                    Request a Quote →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROCESS -->
+
+<section class="land-process">
+
+    <div class="container">
+
+        <div class="land-process-title">
+
+            <span>OUR APPROACH</span>
+
+            <h2>Land Cargo Clearance Process.</h2>
+
+            <p>
+                We focus on clear communication, relevant documentation
+                and guidance according to applicable customs and trade
+                requirements.
+            </p>
+
+        </div>
+
+
+        <div class="land-process-grid">
+
+            <div class="land-process-card">
+
+                <div class="step">01</div>
+
+                <h3>Shipment Review</h3>
+
+                <p>
+                    Understand the cargo type, route and available
+                    shipment information.
+                </p>
+
+            </div>
+
+
+            <div class="land-process-card">
+
+                <div class="step">02</div>
+
+                <h3>Documentation</h3>
+
+                <p>
+                    Review relevant information and documentation
+                    required for the shipment.
+                </p>
+
+            </div>
+
+
+            <div class="land-process-card">
+
+                <div class="step">03</div>
+
+                <h3>Clearance Guidance</h3>
+
+                <p>
+                    Provide guidance regarding applicable customs
+                    procedures and requirements.
+                </p>
+
+            </div>
+
+
+            <div class="land-process-card">
+
+                <div class="step">04</div>
+
+                <h3>Proceed</h3>
+
+                <p>
+                    Move forward subject to applicable legal and
+                    regulatory requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="land-cta">
+
+    <div class="container">
+
+        <h2>Ready to Move Your Cargo?</h2>
+
+        <p>
+            Contact Clearing Master for professional land cargo
+            clearance consultancy and trade procedure guidance.
+        </p>
+
+        <a href="contact.html" class="land-button">
+            Contact Us →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Clearing Master (SMC-Private) Limited.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

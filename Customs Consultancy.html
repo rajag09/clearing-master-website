@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customs Consultancy | Clearing Master</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .consult-hero {
+            min-height: 570px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(4,18,36,.94) 0%, rgba(4,18,36,.72) 52%, rgba(4,18,36,.35) 100%),
+                linear-gradient(135deg, #071a31, #35516d);
+        }
+
+        .consult-hero::after {
+            content: "✓";
+            position: absolute;
+            right: 10%;
+            top: 18%;
+            font-size: 230px;
+            font-weight: 900;
+            color: rgba(255,255,255,.06);
+        }
+
+        .consult-hero-content {
+            max-width: 830px;
+            padding: 100px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .consult-label {
+            display: inline-block;
+            color: #ff8a1f;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .consult-hero h1 {
+            color: white;
+            font-size: clamp(45px, 6vw, 78px);
+            line-height: 1.04;
+            margin: 0 0 25px;
+            font-weight: 800;
+        }
+
+        .consult-hero h1 span {
+            color: #ff8a1f;
+        }
+
+        .consult-hero p {
+            color: rgba(255,255,255,.84);
+            font-size: 19px;
+            line-height: 1.8;
+            max-width: 730px;
+        }
+
+        /* VISUALS */
+
+        .consult-images {
+            padding: 90px 0 20px;
+            background: #f5f7fa;
+        }
+
+        .consult-images-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 22px;
+        }
+
+        .consult-image {
+            min-height: 390px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 35px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 18px 45px rgba(4,19,38,.12);
+        }
+
+        .consult-image:first-child {
+            background:
+                linear-gradient(0deg, rgba(3,18,35,.84), rgba(3,18,35,.08)),
+                url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=85");
+        }
+
+        .consult-image:nth-child(2) {
+            min-height: 390px;
+            background:
+                linear-gradient(0deg, rgba(3,18,35,.84), rgba(3,18,35,.08)),
+                url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=85");
+        }
+
+        .consult-image-content {
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .consult-image-content span {
+            color: #ff8a1f;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .consult-image-content h3 {
+            margin: 8px 0 0;
+            font-size: 27px;
+        }
+
+        /* DETAILS */
+
+        .consult-detail {
+            padding: 90px 0;
+            background: #f5f7fa;
+        }
+
+        .consult-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .consult-main h2 {
+            color: #061b36;
+            font-size: 42px;
+            line-height: 1.15;
+            margin: 0 0 25px;
+        }
+
+        .consult-main h2 span {
+            color: #ff8a1f;
+        }
+
+        .consult-main p {
+            color: #5c7188;
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+
+        .consult-main h3 {
+            color: #061b36;
+            font-size: 25px;
+            margin: 45px 0 20px;
+        }
+
+        .consult-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .consult-list li {
+            background: white;
+            border: 1px solid #e1e7ee;
+            border-radius: 12px;
+            padding: 18px 22px 18px 52px;
+            margin-bottom: 12px;
+            color: #425b73;
+            position: relative;
+        }
+
+        .consult-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 20px;
+            color: #ff8a1f;
+            font-weight: 800;
+        }
+
+        .consult-card {
+            background: white;
+            border: 1px solid #e0e6ed;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(4,19,38,.08);
+            position: sticky;
+            top: 30px;
+        }
+
+        .consult-number {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #fff1e3;
+            color: #ff8a1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .consult-card h3 {
+            color: #061b36;
+            font-size: 27px;
+            margin: 0 0 15px;
+        }
+
+        .consult-card p {
+            color: #63788e;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .consult-button {
+            display: inline-block;
+            background: #ff8a1f;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .consult-button:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        /* PROCESS */
+
+        .consult-process {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .consult-process-title {
+            max-width: 720px;
+            margin-bottom: 50px;
+        }
+
+        .consult-process-title span {
+            color: #ff8a1f;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .consult-process-title h2 {
+            color: #061b36;
+            font-size: 42px;
+            margin: 15px 0;
+        }
+
+        .consult-process-title p {
+            color: #63788e;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .consult-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .consult-process-card {
+            border: 1px solid #e1e7ee;
+            border-radius: 15px;
+            padding: 30px;
+            background: #f8fafc;
+        }
+
+        .consult-process-card .step {
+            color: #ff8a1f;
+            font-weight: 800;
+        }
+
+        .consult-process-card h3 {
+            color: #061b36;
+            margin: 18px 0 10px;
+        }
+
+        .consult-process-card p {
+            color: #63788e;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* CTA */
+
+        .consult-cta {
+            padding: 90px 20px;
+            background: #061b36;
+            text-align: center;
+        }
+
+        .consult-cta h2 {
+            color: white;
+            font-size: 44px;
+            margin: 0 0 18px;
+        }
+
+        .consult-cta p {
+            color: rgba(255,255,255,.75);
+            max-width: 650px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        @media(max-width:900px) {
+
+            .consult-grid,
+            .consult-images-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .consult-card {
+                position: static;
+            }
+
+            .consult-process-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+
+            .consult-hero-content {
+                padding: 80px 20px;
+            }
+
+            .consult-detail,
+            .consult-process {
+                padding: 70px 20px;
+            }
+
+            .consult-images {
+                padding: 70px 20px 10px;
+            }
+
+            .consult-main h2,
+            .consult-process-title h2 {
+                font-size: 32px;
+            }
+
+            .consult-process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .consult-image,
+            .consult-image:nth-child(2) {
+                min-height: 300px;
+            }
+
+            .consult-cta h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+            <span class="logo-main">CLEARING</span>
+            <span class="logo-sub">MASTER</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="quote.html">Request a Quote</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <a href="quote.html" class="nav-button">Get a Quote</a>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="consult-hero">
+
+    <div class="container">
+
+        <div class="consult-hero-content">
+
+            <span class="consult-label">CUSTOMS CONSULTANCY</span>
+
+            <h1>
+                Clear Guidance.
+                <span>Better Decisions.</span>
+            </h1>
+
+            <p>
+                Professional customs and trade procedure consultancy
+                designed to help businesses understand applicable
+                requirements and prepare for their import and export
+                activities.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VISUALS -->
+
+<section class="consult-images">
+
+    <div class="container">
+
+        <div class="consult-images-grid">
+
+            <div class="consult-image">
+
+                <div class="consult-image-content">
+
+                    <span>CUSTOMS CONSULTANCY</span>
+
+                    <h3>Professional Documentation Guidance</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="consult-image">
+
+                <div class="consult-image-content">
+
+                    <span>TRADE SUPPORT</span>
+
+                    <h3>Clear & Organized Advice</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DETAILS -->
+
+<section class="consult-detail">
+
+    <div class="container">
+
+        <div class="consult-grid">
+
+            <div class="consult-main">
+
+                <h2>
+                    Customs & Trade
+                    <span>Consultancy.</span>
+                </h2>
+
+                <p>
+                    Customs and international trade procedures can involve
+                    documentation, classification, valuation and other
+                    requirements depending on the nature of the shipment.
+                    Clearing Master provides professional consultancy to
+                    help clients understand these requirements.
+                </p>
+
+                <p>
+                    We assist businesses in reviewing available shipment
+                    information and understanding the procedures that may
+                    apply to their import or export activities.
+                </p>
+
+                <p>
+                    Our consultancy is intended to provide clear guidance
+                    and does not replace any approval, permission, licence
+                    or decision required from the relevant authorities.
+                </p>
+
+
+                <h3>What We Assist With</h3>
+
+                <ul class="consult-list">
+
+                    <li>General customs procedure consultancy</li>
+
+                    <li>Import and export procedure guidance</li>
+
+                    <li>Documentation and information guidance</li>
+
+                    <li>Customs classification consultancy</li>
+
+                    <li>Customs valuation procedure guidance</li>
+
+                    <li>Shipment requirement review</li>
+
+                    <li>General trade procedure consultancy</li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="consult-card">
+
+                <div class="consult-number">06</div>
+
+                <h3>Need Customs Guidance?</h3>
+
+                <p>
+                    Discuss your shipment or trade requirements with
+                    Clearing Master and request professional customs
+                    consultancy support.
+                </p>
+
+                <a href="quote.html" class="consult-button">
+                    Request a Quote →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROCESS -->
+
+<section class="consult-process">
+
+    <div class="container">
+
+        <div class="consult-process-title">
+
+            <span>OUR APPROACH</span>
+
+            <h2>Simple, Clear & Professional.</h2>
+
+            <p>
+                We focus on understanding your requirements first and
+                then providing guidance based on the available shipment
+                information and applicable procedures.
+            </p>
+
+        </div>
+
+
+        <div class="consult-process-grid">
+
+            <div class="consult-process-card">
+
+                <div class="step">01</div>
+
+                <h3>Understand</h3>
+
+                <p>
+                    Understand your shipment, business requirement
+                    and intended trade activity.
+                </p>
+
+            </div>
+
+
+            <div class="consult-process-card">
+
+                <div class="step">02</div>
+
+                <h3>Review</h3>
+
+                <p>
+                    Review the relevant information and available
+                    documentation.
+                </p>
+
+            </div>
+
+
+            <div class="consult-process-card">
+
+                <div class="step">03</div>
+
+                <h3>Advise</h3>
+
+                <p>
+                    Provide clear guidance regarding applicable
+                    customs and trade procedures.
+                </p>
+
+            </div>
+
+
+            <div class="consult-process-card">
+
+                <div class="step">04</div>
+
+                <h3>Proceed</h3>
+
+                <p>
+                    Move forward according to applicable legal,
+                    regulatory and authority requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="consult-cta">
+
+    <div class="container">
+
+        <h2>Have a Customs Question?</h2>
+
+        <p>
+            Contact Clearing Master for professional customs and
+            trade procedure consultancy.
+        </p>
+
+        <a href="contact.html" class="consult-button">
+            Contact Us →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Clearing Master (SMC-Private) Limited.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
